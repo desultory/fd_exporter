@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fd_exporter"
+version = "0.1.0"
+authors = [
+  { name="Desultory", email="dev@pyl.onl" },
+]
+description = "A Python library for exporting file descriptor usage metrics for Prometheus"
+readme = "readme.md"
+requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "prometheus_exporter >= 1.2.0",
+    "aiohttp >= 3.9.1",
+    "zenlib >= 2.0.0"
+]
+
+[project.scripts]
+fd_exporter = "fd_exporter.main:main"
